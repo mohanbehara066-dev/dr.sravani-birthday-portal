@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dr. Sravani's Birthday Care Portal 🐾</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", sans-serif;
+    background: #f5fbf8;
+    color: #20352f;
+    overflow-x: hidden;
+}
+
+/* =========================
+   LOADING SCREEN
+========================= */
+
+#loadingScreen {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #123c35, #207a67);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 9999;
+    transition: opacity 1s ease;
+}
+
+.loader-paw {
+    font-size: 70px;
+    animation: bounce 1s infinite alternate;
+}
+
+.loading-title {
+    font-size: 28px;
+    margin-top: 20px;
+}
+
+.loading-text {
+    margin-top: 10px;
+    opacity: .8;
+}
+
+.loading-bar {
+    width: 260px;
+    height: 8px;
+    background: rgba(255,255,255,.2);
+    border-radius: 20px;
+    margin-top: 25px;
+    overflow: hidden;
+}
+
+.loading-progress {
+    height: 100%;
+    width: 0%;
+    background: #fff;
+    animation: loading 3s forwards;
+}
+
+@keyframes loading {
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes bounce {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-15px);
+    }
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 15px 7%;
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0,0,0,.08);
+}
+
+.logo {
+    font-weight: bold;
+    color: #14735e;
+    font-size: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #23463d;
+    margin-left: 20px;
+    font-weight: 600;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 100px 20px 60px;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(64,180,150,.18), transparent 30%),
+        radial-gradient(circle at 80% 80%, rgba(255,190,120,.20), transparent 30%),
+        #effaf6;
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 8px 18px;
+    background: #d9f3ea;
+    color: #14735e;
+    border-radius: 30px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 78px);
+    line-height: 1.05;
+    color: #123c35;
+}
+
+.hero h1 span {
+    color: #e58c42;
+}
+
+.hero p {
+    font-size: 20px;
+    margin: 25px auto;
+    max-width: 700px;
+    color: #56736b;
+}
+
+.main-button {
+    border: none;
+    padding: 15px 28px;
+    border-radius: 40px;
+    background: #14735e;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.main-button:hover {
+    transform: translateY(-4px);
+    background: #0d5748;
+    box-shadow: 0 10px 25px rgba(20,115,94,.25);
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+section {
+    padding: 90px 7%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 40px;
+    color: #123c35;
+    margin-bottom: 15px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #6b817b;
+    margin-bottom: 50px;
+}
+
+/* =========================
+   REPORT
+========================= */
+
+.report-wrapper {
+    max-width: 850px;
+    margin: auto;
+}
+
+.medical-report {
+    background: white;
+    border: 2px solid #d7ebe4;
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: 0 20px 50px rgba(20,80,65,.08);
+}
+
+.report-header {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 2px dashed #cde1da;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+}
+
+.report-header h3 {
+    color: #14735e;
+}
+
+.status {
+    color: #148a55;
+    font-weight: bold;
+}
+
+.report-row {
+    padding: 14px 0;
+    border-bottom: 1px solid #edf2f0;
+}
+
+.report-row strong {
+    display: block;
+    color: #31564d;
+    margin-bottom: 5px;
+}
+
+.diagnosis {
+    color: #e17e36;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+/* =========================
+   CLINICAL EXAM
+========================= */
+
+.exam-grid {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 20px;
+}
+
+.exam-card {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,.06);
+    transition: .3s;
+}
+
+.exam-card:hover {
+    transform: translateY(-8px);
+}
+
+.exam-icon {
+    font-size: 45px;
+}
+
+.exam-card h3 {
+    margin: 15px 0 8px;
+}
+
+/* =========================
+   PHOTOS
+========================= */
+
+.photo-grid {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 20px;
+}
+
+.photo-card {
+    height: 280px;
+    overflow: hidden;
+    border-radius: 18px;
+    position: relative;
+    background: #dcece7;
+}
+
+.photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.photo-card:hover img {
+    transform: scale(1.08);
+}
+
+.photo-caption {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 20px;
+    color: white;
+    background: linear-gradient(transparent,rgba(0,0,0,.75));
+}
+
+/* =========================
+   API
+========================= */
+
+.api-box {
+    max-width: 800px;
+    margin: auto;
+    background: #102a25;
+    color: #a8f5db;
+    padding: 30px;
+    border-radius: 18px;
+    font-family: monospace;
+    box-shadow: 0 20px 50px rgba(0,0,0,.15);
+}
+
+.api-line {
+    margin: 12px 0;
+}
+
+.api-green {
+    color: #72f3a9;
+}
+
+.api-yellow {
+    color: #ffd36b;
+}
+
+/* =========================
+   QUIZ
+========================= */
+
+.quiz-container {
+    max-width: 700px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.07);
+}
+
+.question {
+    margin-bottom: 25px;
+}
+
+.question h3 {
+    margin-bottom: 12px;
+}
+
+.option {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0;
+    border: 1px solid #d7e5df;
+    border-radius: 10px;
+    background: #f8fcfa;
+    cursor: pointer;
+    text-align: left;
+    transition: .2s;
+}
+
+.option:hover {
+    background: #e2f5ed;
+}
+
+.quiz-result {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 12px;
+    background: #e4f7ed;
+    display: none;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* =========================
+   PRESCRIPTION
+========================= */
+
+.prescription-section {
+    background: #eaf7f2;
+}
+
+.prescription {
+    max-width: 750px;
+    margin: auto;
+    background: #fffdf6;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.12);
+    position: relative;
+    display: none;
+}
+
+.prescription::before {
+    content: "VETERINARY BIRTHDAY CLINIC";
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    color: #d9d1bb;
+    font-size: 11px;
+}
+
+.prescription h2 {
+    color: #14735e;
+    margin-bottom: 20px;
+}
+
+.rx {
+    font-size: 35px;
+    color: #c44f3d;
+    font-weight: bold;
+}
+
+.prescription ul {
+    padding-left: 25px;
+    line-height: 2;
+    margin: 20px 0;
+}
+
+.doctor-note {
+    border-top: 1px dashed #bbb;
+    padding-top: 20px;
+    font-style: italic;
+}
+
+/* =========================
+   FINAL MESSAGE
+========================= */
+
+.final-section {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.final-content {
+    max-width: 800px;
+}
+
+.final-heart {
+    font-size: 70px;
+    animation: heartbeat 1.3s infinite;
+}
+
+@keyframes heartbeat {
+    0%,100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+.final-message {
+    font-size: 21px;
+    line-height: 1.8;
+    color: #536b64;
+    margin-top: 25px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #123c35;
+    color: white;
+}
+
+/* =========================
+   CONFETTI
+========================= */
+
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    top: -20px;
+    z-index: 9998;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:700px) {
+
+    nav {
+        padding: 12px 5%;
+    }
+
+    nav div:last-child {
+        display: none;
+    }
+
+    section {
+        padding: 70px 5%;
+    }
+
+    .medical-report,
+    .quiz-container,
+    .prescription {
+        padding: 25px;
+    }
+
+    .hero p {
+        font-size: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     LOADING SCREEN
+========================= -->
+
+<div id="loadingScreen">
+
+    <div class="loader-paw">🐾</div>
+
+    <div class="loading-title">
+        Preparing Birthday Treatment...
+    </div>
+
+    <div class="loading-text">
+        Scanning for excessive kindness...
+    </div>
+
+    <div class="loading-bar">
+        <div class="loading-progress"></div>
+    </div>
+
+</div>
+
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<nav>
+
+    <div class="logo">
+        🐾 Birthday Care Portal
+    </div>
+
+    <div>
+        <a href="#report">Diagnosis</a>
+        <a href="#memories">Memories</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#prescription">Prescription</a>
+    </div>
+
+</nav>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<header class="hero">
+
+    <div class="hero-content">
+
+        <div class="badge">
+            🚨 BREAKING NEWS
+        </div>
+
+        <h1>
+            The World's Kindest<br>
+            <span>Animal Doctor</span>
+            Has a Birthday!
+        </h1>
+
+        <p>
+            Welcome to the official birthday care portal of
+            <strong>Dr. Sravani</strong> —
+            where veterinary medicine meets friendship,
+            laughter and a completely unnecessary medical investigation.
+        </p>
+
+        <button class="main-button"
+                onclick="document.getElementById('report').scrollIntoView()">
+
+            🩺 Begin Examination
+
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- =========================
+     MEDICAL REPORT
+========================= -->
+
+<section id="report">
+
+    <h2 class="section-title">
+        🩺 Official Birthday Medical Report
+    </h2>
+
+    <p class="section-subtitle">
+        Confidential • Highly Scientific • Absolutely Unnecessary
+    </p>
+
+    <div class="report-wrapper">
+
+        <div class="medical-report">
+
+            <div class="report-header">
+
+                <h3>
+                    Veterinary Birthday Department
+                </h3>
+
+                <div class="status">
+                    ● PATIENT STABLE
+                </div>
+
+            </div>
+
+            <div class="report-row">
+                <strong>Patient</strong>
+                Dr. Sravani
+            </div>
+
+            <div class="report-row">
+                <strong>Age</strong>
+                Classified information 🔐
+            </div>
+
+            <div class="report-row">
+                <strong>Diagnosis</strong>
+                <span class="diagnosis">
+                    Severe Birthday Happiness Deficiency
+                </span>
+            </div>
+
+            <div class="report-row">
+                <strong>Symptoms</strong>
+                Excessive kindness, animal obsession,
+                permanent dedication and inability to ignore
+                an animal in need.
+            </div>
+
+            <div class="report-row">
+                <strong>Cause</strong>
+                Being an unnecessarily wonderful human being.
+            </div>
+
+            <div class="report-row">
+                <strong>Treatment</strong>
+                Cake + Gifts + Laughter + Zero Stress
+            </div>
+
+            <div class="report-row">
+                <strong>Prognosis</strong>
+                Excellent. Another wonderful year ahead.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CLINICAL EXAMINATION
+========================= -->
+
+<section>
+
+    <h2 class="section-title">
+        🔬 Clinical Examination
+    </h2>
+
+    <p class="section-subtitle">
+        The results are scientifically suspicious.
+    </p>
+
+    <div class="exam-grid">
+
+        <div class="exam-card">
+            <div class="exam-icon">❤️</div>
+            <h3>Heart Rate</h3>
+            <p>
+                Increasing rapidly whenever cake is detected.
+            </p>
+        </div>
+
+        <div class="exam-card">
+            <div class="exam-icon">⚡</div>
+            <h3>Energy Level</h3>
+            <p>
+                Low after duty. Unlimited when an animal needs help.
+            </p>
+        </div>
+
+        <div class="exam-card">
+            <div class="exam-icon">😊</div>
+            <h3>Happiness</h3>
+            <p>
+                Requires immediate birthday celebration.
+            </p>
+        </div>
+
+        <div class="exam-card">
+            <div class="exam-icon">🍰</div>
+            <h3>Prescription</h3>
+            <p>
+                One large cake with unlimited appreciation.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     MEMORIES
+========================= -->
+
+<section id="memories">
+
+    <h2 class="section-title">
+        📸 Patient Zero: Beautiful Memories
+    </h2>
+
+    <p class="section-subtitle">
+        Some moments deserve permanent storage.
+    </p>
+
+    <div class="photo-grid">
+
+        <!-- Replace these image URLs -->
+
+        <div class="photo-card">
+            <img src="photo1.jpg" alt="Memory 1">
+            <div class="photo-caption">
+                Treating animals with skill. 🐾
+            </div>
+        </div>
+
+        <div class="photo-card">
+            <img src="photo2.jpg" alt="Memory 2">
+            <div class="photo-caption">
+                Making every moment memorable.
+            </div>
+        </div>
+
+        <div class="photo-card">
+            <img src="photo3.jpg" alt="Memory 3">
+            <div class="photo-caption">
+                Somehow surviving our friendship. 😂
+            </div>
+        </div>
+
+        <div class="photo-card">
+            <img src="photo4.jpg" alt="Memory 4">
+            <div class="photo-caption">
+                A doctor, a friend, and an amazing human.
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     TECHIE VET API
+========================= -->
+
+<section>
+
+    <h2 class="section-title">
+        💻 Animal Health API
+    </h2>
+
+    <p class="section-subtitle">
+        Because every birthday deserves an API.
+    </p>
+
+    <div class="api-box">
+
+        <div class="api-line">
+            <span class="api-yellow">GET</span>
+            /birthday/happiness
+        </div>
+
+        <div class="api-line">
+            Response:
+            <span class="api-green">200 OK</span>
+        </div>
+
+        <div class="api-line">
+            Happiness:
+            <span class="api-green">Successfully Delivered</span>
+        </div>
+
+        <div class="api-line">
+            Kindness:
+            <span class="api-green">100%</span>
+        </div>
+
+        <div class="api-line">
+            Stress:
+            <span class="api-green">Temporarily Unavailable</span>
+        </div>
+
+        <div class="api-line">
+            Birthday:
+            <span class="api-green">DEPLOYED SUCCESSFULLY 🎂</span>
+        </div>
+
+        <br>
+
+        <div class="api-line">
+            $ system update Dr. Sravani
+        </div>
+
+        <div class="api-line">
+            Version:
+            <span class="api-yellow">Dr. Sravani v2.0</span>
+        </div>
+
+        <div class="api-line">
+            Status:
+            <span class="api-green">
+                Wiser • Stronger • More Compassionate
+            </span>
+        </div>
+
+        <div class="api-line">
+            Bug Report:
+            Being too selfless
+        </div>
+
+        <div class="api-line">
+            Status:
+            <span class="api-yellow">
+                STILL UNRESOLVED
+            </span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     QUIZ
+========================= -->
+
+<section id="quiz">
+
+    <h2 class="section-title">
+        🧠 Friendship Diagnostic Quiz
+    </h2>
+
+    <p class="section-subtitle">
+        Let's see how well you actually know the birthday doctor.
+    </p>
+
+    <div class="quiz-container">
+
+        <div class="question">
+
+            <h3>
+                1. What should Dr. Sravani receive today?
+            </h3>
+
+            <button class="option" onclick="selectAnswer(this, true)">
+                🍰 Cake
+            </button>
+
+            <button class="option" onclick="selectAnswer(this, true)">
+                🎁 Gifts
+            </button>
+
+            <button class="option" onclick="selectAnswer(this, true)">
+                😂 Unlimited laughter
+            </button>
+
+            <button class="option" onclick="selectAnswer(this, true)">
+                ❤️ All of the above
+            </button>
+
+        </div>
+
+
+        <div class="question">
+
+            <h3>
+                2. What is the doctor's most obvious symptom?
+            </h3>
+
+            <button class="option" onclick="selectAnswer(this, true)">
+                🐾 Loves animals too much
+            </button>
+
+            <button class="option" onclick="selectAnswer(this, true)">
+                ❤️ Too much kindness
+            </button>
+
+            <button class="option" onclick="selectAnswer(this, true)">
+                😇 Being an amazing friend
+            </button>
+
+        </div>
+
+
+        <div class="question">
+
+            <h3>
+                3. Who is more likely to rescue an animal?
+            </h3>
+
+            <button class="option" onclick="selectAnswer(this, true)">
+                Dr. Sravani
+            </button>
+
+            <button class="option" onclick="selectAnswer(this, true)">
+                Obviously the doctor 🐶
+            </button>
+
+            <button class="option" onclick="selectAnswer(this, true)">
+                The animal would probably rescue the doctor.
+            </button>
+
+        </div>
+
+
+        <button class="main-button"
+                onclick="showQuizResult()">
+
+            🧪 Complete Diagnosis
+
+        </button>
+
+        <div id="quizResult" class="quiz-result">
+
+            🩺 DIAGNOSIS CONFIRMED!<br><br>
+
+            You are officially one of the most wonderful
+            people I know. ❤️
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PRESCRIPTION
+========================= -->
+
+<section id="prescription" class="prescription-section">
+
+    <h2 class="section-title">
+        💊 Your Birthday Prescription
+    </h2>
+
+    <p class="section-subtitle">
+        The doctor must now follow the doctor's orders.
+    </p>
+
+    <div style="text-align:center; margin-bottom:30px;">
+
+        <button class="main-button"
+                onclick="revealPrescription()">
+
+            💊 Click to Receive Your Prescription
+
+        </button>
+
+    </div>
+
+
+    <div id="prescriptionCard" class="prescription">
+
+        <div class="rx">
+            Rx
+        </div>
+
+        <h2>
+            Birthday Prescription
+        </h2>
+
+        <p>
+            <strong>Patient:</strong>
+            Dr. Sravani
+        </p>
+
+        <p>
+            <strong>Diagnosis:</strong>
+            Chronic kindness & incurable love for animals.
+        </p>
+
+        <ul>
+
+            <li>1 large birthday cake 🎂</li>
+
+            <li>12 months of success 🚀</li>
+
+            <li>Unlimited peaceful days 🌿</li>
+
+            <li>Regular doses of laughter 😂</li>
+
+            <li>Zero unnecessary stress 🚫</li>
+
+            <li>Daily appreciation ❤️</li>
+
+            <li>Unlimited animal happiness 🐾</li>
+
+        </ul>
+
+        <div class="doctor-note">
+
+            <strong>Doctor's Note:</strong>
+
+            Please remember to take care of yourself
+            as lovingly as you take care of your patients.
+
+            <br><br>
+
+            Refills:
+            Automatically renewed every year. ♾️
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FINAL MESSAGE
+========================= -->
+
+<section class="final-section">
+
+    <div class="final-content">
+
+        <div class="final-heart">
+            ❤️
+        </div>
+
+        <h2 class="section-title">
+            One Last Diagnosis...
+        </h2>
+
+        <p class="final-message">
+
+            You spend your days healing animals,
+            giving them comfort, hope, and a second chance.
+
+            <br><br>
+
+            But you may not realize how much happiness
+            you bring to the people around you too.
+
+            <br><br>
+
+            As a techie, I spend my time fixing bugs in code.
+            You spend your time healing living hearts and
+            wagging tails.
+
+            <br><br>
+
+            And honestly...
+
+            <strong>
+                I think your work is much more important.
+            </strong>
+
+            <br><br>
+
+            May this year bring you the same comfort,
+            care, kindness and love that you give
+            to every living creature.
+
+            <br><br>
+
+            Keep healing the world,
+            <strong>one paw at a time. 🐾</strong>
+
+            <br><br>
+
+            <strong>
+                Happy Birthday, Doctor! 🎂❤️
+            </strong>
+
+        </p>
+
+        <br>
+
+        <button class="main-button"
+                onclick="celebrate()">
+
+            🎉 Celebrate!
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    Made with ❤️, code, friendship & a suspicious amount of veterinary science. 🐾
+
+</footer>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+/* =========================
+   LOADING SCREEN
+========================= */
+
+window.addEventListener("load", function() {
+
+    setTimeout(function() {
+
+        const loading = document.getElementById("loadingScreen");
+
+        loading.style.opacity = "0";
+
+        setTimeout(function() {
+            loading.style.display = "none";
+        }, 1000);
+
+    }, 3200);
+
+});
+
+
+/* =========================
+   QUIZ
+========================= */
+
+let selectedAnswers = 0;
+
+function selectAnswer(button, correct) {
+
+    if (button.dataset.selected === "true") {
+        return;
+    }
+
+    button.dataset.selected = "true";
+
+    selectedAnswers++;
+
+    button.style.background = "#d8f5e8";
+    button.style.borderColor = "#47a879";
+
+}
+
+
+function showQuizResult() {
+
+    const result = document.getElementById("quizResult");
+
+    result.style.display = "block";
+
+    result.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+
+/* =========================
+   PRESCRIPTION
+========================= */
+
+function revealPrescription() {
+
+    const card = document.getElementById("prescriptionCard");
+
+    card.style.display = "block";
+
+    card.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+    setTimeout(function() {
+        celebrate();
+    }, 700);
+
+}
+
+
+/* =========================
+   CONFETTI
+========================= */
+
+function celebrate() {
+
+    const symbols = [
+        "🎉",
+        "🎊",
+        "❤️",
+        "🐾",
+        "🎂",
+        "✨",
+        "🎁"
+    ];
+
+    for (let i = 0; i < 80; i++) {
+
+        const confetti = document.createElement("div");
+
+        confetti.className = "confetti";
+
+        confetti.innerHTML =
+            symbols[Math.floor(Math.random() * symbols.length)];
+
+        confetti.style.left =
+            Math.random() * 100 + "vw";
+
+        confetti.style.fontSize =
+            (Math.random() * 15 + 10) + "px";
+
+        confetti.style.animationDuration =
+            (Math.random() * 3 + 2) + "s";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(function() {
+            confetti.remove();
+        }, 5000);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
